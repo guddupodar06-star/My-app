@@ -190,17 +190,19 @@
 
     /* Stage 2: Love Letter / Shayari */
     .letter-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 143, 163, 0.25);
-      border-radius: 14px;
-      padding: 16px;
-      margin: 14px 0 18px;
-      font-size: 14.5px;
-      line-height: 1.7;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 143, 163, 0.28);
+      border-radius: 16px;
+      padding: 18px 14px;
+      margin: 14px 0 20px;
+      font-size: 15px;
+      line-height: 1.75;
+      letter-spacing: 0.2px;
       color: #ffe5ec;
-      min-height: 120px;
+      min-height: 145px;
       text-align: center;
-      font-style: italic;
+      white-space: pre-line;
+      word-spacing: 2px;
     }
 
     .btn-next {
@@ -391,7 +393,6 @@
   </div>
 
   <script>
-    // Yahan naam aur apna WhatsApp number set karein
     const DEFAULT_NAME = "Rashu";
     const YOUR_WHATSAPP = "918383864128";
 
@@ -407,12 +408,15 @@
         `Yeh confirm ho gaya hai ki ${gfName} mere liye sabse special hain, aur hamari kahani hamesha aise hi pyaari rahegi. ❤️`;
     }
 
+    // Properly spaced shayari lines
     const loveNote =
-      `"Hazaaron chehron mein ek tum hi ho jo dil ko sukoon deti ho...\n` +
-      `Tumhari ek muskurahat mera poora din bana deti hai. ✨\n` +
-      `Bas hamesha mere saath rehna!" ❤️`;
+      "Hazaaron chehron mein ek tum hi ho,\n" +
+      "jo dil ko sukoon deti ho.\n\n" +
+      "Tumhari ek muskurahat mera\n" +
+      "poora din bana deti hai. ✨\n\n" +
+      "Bas hamesha mere saath rehna! ❤️";
 
-    // Soft Romantic Piano Melody (Web Audio API - No external file needed)
+    // Soft Romantic Piano Melody
     let audioCtx = null;
     let musicPlaying = false;
     let melodyTimer = null;
@@ -460,13 +464,13 @@
     function typeWriterEffect(text, elementId) {
       clearInterval(typeTimer);
       const el = document.getElementById(elementId);
-      el.innerText = "";
+      el.textContent = "";
       let i = 0;
       typeTimer = setInterval(() => {
-        el.innerText += text.charAt(i);
+        el.textContent += text.charAt(i);
         i++;
         if (i >= text.length) clearInterval(typeTimer);
-      }, 38);
+      }, 35);
     }
 
     function openGift() {
@@ -525,7 +529,6 @@
       hateBtn.style.left = randomX + "px";
       hateBtn.style.top = randomY + "px";
 
-      // Har miss par I Love You button thoda bada hoga!
       loveScale = Math.min(1.38, loveScale + 0.06);
       loveBtn.style.transform = `scale(${loveScale})`;
 
