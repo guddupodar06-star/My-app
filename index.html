@@ -3,176 +3,451 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aapke Liye Ek Chhota Sa Surprise!</title>
+    <meta name="description" content="Free online Text Repeater tool. Apne kisi bhi text ya message ko aasani se repeat karein, new line ya custom separator ke saath, aur ek click mein copy karein.">
+    <title>Text Repeater - Instant Message & Text Repeater Tool</title>
     <style>
+        :root {
+            --bg-1: #0f172a;
+            --bg-2: #1e1b4b;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-border: rgba(255, 255, 255, 0.14);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --accent: #ec4899;
+            --accent-hover: #db2777;
+            --accent-2: #8b5cf6;
+            --success: #10b981;
+            --input-bg: rgba(15, 23, 42, 0.72);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
         }
 
         body {
-            height: 100vh;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #312e81 0%, var(--bg-1) 45%, #090d16 100%);
+            color: var(--text-main);
+            padding: 28px 16px;
             display: flex;
             justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
-            overflow: hidden;
+            align-items: flex-start;
+        }
+
+        .app-wrapper {
+            width: 100%;
+            max-width: 780px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .header {
             text-align: center;
-            color: #fff;
+            margin-bottom: 24px;
         }
 
-        .container {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-            max-width: 450px;
-            width: 90%;
-            transition: all 0.5s ease;
-        }
-
-        h1 {
-            font-size: 26px;
-            margin-bottom: 15px;
-        }
-
-        p {
-            font-size: 16px;
-            margin-bottom: 25px;
-            opacity: 0.9;
-        }
-
-        .gift-box {
-            font-size: 80px;
-            cursor: pointer;
+        .badge {
             display: inline-block;
-            animation: bounce 1.5s infinite;
-            transition: transform 0.3s;
-            user-select: none;
-        }
-
-        .gift-box:hover {
-            transform: scale(1.1);
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .surprise-content {
-            display: none;
-            animation: fadeIn 0.8s ease forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.8); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .surprise-card {
-            background: #fff;
-            color: #333;
-            padding: 25px;
-            border-radius: 15px;
-            margin-top: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        .surprise-card h2 {
-            color: #ff4b72;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(236, 72, 153, 0.18);
+            color: #f9a8d4;
+            border: 1px solid rgba(249, 168, 212, 0.25);
             margin-bottom: 10px;
         }
 
-        .btn-reset {
-            margin-top: 20px;
-            padding: 10px 20px;
-            border: none;
-            background: #ff4b72;
-            color: white;
-            border-radius: 25px;
-            cursor: pointer;
+        .header h1 {
+            font-size: clamp(24px, 4vw, 34px);
+            font-weight: 700;
+            background: linear-gradient(90deg, #ffffff, #f9a8d4, #c4b5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: var(--text-muted);
             font-size: 14px;
-            font-weight: bold;
+            line-height: 1.5;
         }
 
-        .btn-reset:hover {
-            background: #e03a5e;
+        .form-grid {
+            display: grid;
+            gap: 18px;
         }
 
-        /* Confetti particles */
-        .confetti {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background-color: #f2d74e;
-            animation: fall linear forwards;
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        @keyframes fall {
-            to {
-                transform: translateY(100vh) rotate(720deg);
+        label {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        textarea,
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            background: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 14.5px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea:focus,
+        input:focus,
+        select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.22);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 92px;
+            line-height: 1.5;
+        }
+
+        .controls-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .extra-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .toggles-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: rgba(15, 23, 42, 0.45);
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        button {
+            border: none;
+            border-radius: 13px;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            flex: 1;
+            min-width: 160px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(236, 72, 153, 0.28);
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.28);
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.26);
+        }
+
+        .output-section {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .output-box {
+            min-height: 150px;
+            max-height: 320px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .status-msg {
+            margin-top: 10px;
+            font-size: 13px;
+            min-height: 18px;
+            color: #6ee7b7;
+        }
+
+        @media (max-width: 600px) {
+            .app-wrapper {
+                padding: 20px 15px;
+                border-radius: 18px;
+            }
+
+            .controls-row,
+            .extra-row {
+                grid-template-columns: 1fr;
+            }
+
+            .actions-bar button {
+                width: 100%;
             }
         }
     </style>
 </head>
 <body>
+    <main class="app-wrapper">
+        <header class="header">
+            <span class="badge">Fast & Free Tool</span>
+            <h1>Text Repeater</h1>
+            <p>Koi bhi message, word ya line daalein aur jitni baar chahein utni baar repeat karein.</p>
+        </header>
 
-    <div class="container">
-        <!-- Pehla screen: Gift Box -->
-        <div id="introScreen">
-            <h1>Aapke Liye Ek Surprise Hai! 🤫</h1>
-            <p>Neeche diye gaye gift box par click karein...</p>
-            <div class="gift-box" onclick="openSurprise()">🎁</div>
-        </div>
-
-        <!-- Doosra screen: Surprise Reveal -->
-        <div id="surpriseScreen" class="surprise-content">
-            <h1>🎉 SURPRISE! 🎉</h1>
-            <div class="surprise-card">
-                <h2>Aap Bahut Special Hain! ✨</h2>
-                <p style="color: #555; margin-bottom: 0;">
-                    Yeh chhota sa message sirf aapke chehre par muskaan laane ke liye hai. 
-                    Hamesha khush rahiye aur aise hi chamakte rahiye! ❤️
-                </p>
+        <section class="form-grid">
+            <div class="field-group">
+                <label for="inputText">Apna Text / Message Likhein</label>
+                <textarea id="inputText" placeholder="Yahan apna text likhein... jaise: Good Morning!"></textarea>
             </div>
-            <button class="btn-reset" onclick="resetSurprise()">Wapas Pack Karein 🔄</button>
-        </div>
-    </div>
+
+            <div class="controls-row">
+                <div class="field-group">
+                    <label for="repeatCount">Kitni Baar Repeat Karna Hai?</label>
+                    <input type="number" id="repeatCount" min="1" max="5000" value="10">
+                </div>
+
+                <div class="field-group">
+                    <label for="separatorType">Beech Mein Kya Chahiye?</label>
+                    <select id="separatorType" onchange="toggleCustomSeparator()">
+                        <option value="newline">New Line (Har baar nayi line)</option>
+                        <option value="space">Single Space (Ek space)</option>
+                        <option value="none">Bina Space Ke (Sath mein)</option>
+                        <option value="comma">Comma + Space (, )</option>
+                        <option value="custom">Custom Separator</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-group" id="customSepGroup" style="display: none;">
+                <label for="customSeparator">Custom Separator Likhein</label>
+                <input type="text" id="customSeparator" placeholder="Jaise: | ya - ya ❤️">
+            </div>
+
+            <div class="extra-row">
+                <div class="field-group">
+                    <label for="prefixText">Starting Mein Jodna (Optional)</label>
+                    <input type="text" id="prefixText" placeholder="Jaise: ✨ ">
+                </div>
+
+                <div class="field-group">
+                    <label for="suffixText">End Mein Jodna (Optional)</label>
+                    <input type="text" id="suffixText" placeholder="Jaise:  ❤️">
+                </div>
+            </div>
+
+            <div class="toggles-row">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="addNumbers">
+                    Line Number Lagayein (1., 2., 3...)
+                </label>
+            </div>
+
+            <div class="actions-bar">
+                <button type="button" class="btn-primary" onclick="generateRepeatedText()">🔁 Repeat Text</button>
+                <button type="button" class="btn-secondary" onclick="copyRepeatedText()">📋 Copy Output</button>
+                <button type="button" class="btn-danger" onclick="clearAll()">🗑️ Clear</button>
+            </div>
+        </section>
+
+        <section class="output-section">
+            <div class="output-header">
+                <label for="outputText">Repeated Result</label>
+                <span class="stats" id="outputStats">0 repeats • 0 characters</span>
+            </div>
+            <textarea id="outputText" class="output-box" readonly placeholder="Yahan aapka repeated text aayega..."></textarea>
+            <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+        </section>
+    </main>
 
     <script>
-        function openSurprise() {
-            document.getElementById('introScreen').style.display = 'none';
-            document.getElementById('surpriseScreen').style.display = 'block';
-            createConfetti();
+        function toggleCustomSeparator() {
+            const sepType = document.getElementById('separatorType').value;
+            const customGroup = document.getElementById('customSepGroup');
+            customGroup.style.display = sepType === 'custom' ? 'flex' : 'none';
         }
 
-        function resetSurprise() {
-            document.getElementById('surpriseScreen').style.display = 'none';
-            document.getElementById('introScreen').style.display = 'block';
+        function getSeparator() {
+            const sepType = document.getElementById('separatorType').value;
+            if (sepType === 'newline') return '\n';
+            if (sepType === 'space') return ' ';
+            if (sepType === 'none') return '';
+            if (sepType === 'comma') return ', ';
+            if (sepType === 'custom') return document.getElementById('customSeparator').value;
+            return '\n';
         }
 
-        function createConfetti() {
-            const colors = ['#ffeb3b', '#ff5722', '#4caf50', '#03a9f4', '#e91e63', '#ffffff'];
-            for (let i = 0; i < 80; i++) {
-                const confetti = document.createElement('div');
-                confetti.classList.add('confetti');
-                confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.top = -10 + 'px';
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
-                confetti.style.opacity = Math.random();
-                document.body.appendChild(confetti);
+        function updateStats(count, textLength) {
+            document.getElementById('outputStats').textContent = `${count} repeats • ${textLength} characters`;
+        }
 
-                setTimeout(() => {
-                    confetti.remove();
-                }, 4000);
+        function showStatus(message, isError = false) {
+            const statusEl = document.getElementById('statusMsg');
+            statusEl.textContent = message;
+            statusEl.style.color = isError ? '#fca5a5' : '#6ee7b7';
+        }
+
+        function generateRepeatedText() {
+            const rawText = document.getElementById('inputText').value;
+            const countInput = parseInt(document.getElementById('repeatCount').value, 10);
+            const prefix = document.getElementById('prefixText').value;
+            const suffix = document.getElementById('suffixText').value;
+            const addNumbers = document.getElementById('addNumbers').checked;
+            const separator = getSeparator();
+
+            if (!rawText.trim()) {
+                showStatus('Pehle koi text ya message likhein!', true);
+                return;
+            }
+
+            if (isNaN(countInput) || countInput < 1) {
+                showStatus('Repeat count kam se kam 1 hona chahiye.', true);
+                return;
+            }
+
+            const safeCount = Math.min(countInput, 5000);
+            if (countInput > 5000) {
+                showStatus('Browser smooth chale isliye maximum 5000 repeats tak limit rakhi gayi hai.', true);
+            } else {
+                showStatus('Text successfully repeat ho gaya hai!');
+            }
+
+            const items = [];
+            for (let i = 1; i <= safeCount; i++) {
+                const numberPrefix = addNumbers ? `${i}. ` : '';
+                items.push(`${numberPrefix}${prefix}${rawText}${suffix}`);
+            }
+
+            const finalOutput = items.join(separator);
+            document.getElementById('outputText').value = finalOutput;
+            updateStats(safeCount, finalOutput.length);
+        }
+
+        async function copyRepeatedText() {
+            const outputEl = document.getElementById('outputText');
+            if (!outputEl.value) {
+                showStatus('Copy karne ke liye pehle text repeat karein.', true);
+                return;
+            }
+
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(outputEl.value);
+                } else {
+                    outputEl.select();
+                    document.execCommand('copy');
+                }
+                showStatus('Text clipboard mein copy ho gaya hai! ✅');
+            } catch (err) {
+                outputEl.select();
+                document.execCommand('copy');
+                showStatus('Text select/copy kar liya gaya hai.');
             }
         }
-    </script>
 
+        function clearAll() {
+            document.getElementById('inputText').value = '';
+            document.getElementById('outputText').value = '';
+            document.getElementById('prefixText').value = '';
+            document.getElementById('suffixText').value = '';
+            document.getElementById('customSeparator').value = '';
+            document.getElementById('addNumbers').checked = false;
+            document.getElementById('repeatCount').value = '10';
+            document.getElementById('separatorType').value = 'newline';
+            toggleCustomSeparator();
+            updateStats(0, 0);
+            showStatus('Sab clear kar diya gaya hai.');
+        }
+    </script>
 </body>
 </html>
