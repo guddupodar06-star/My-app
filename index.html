@@ -1,491 +1,178 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For Rashmi — Secret Love Envelopes ❤️</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Arial, sans-serif;
-      user-select: none;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aapke Liye Ek Chhota Sa Surprise!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #380924 0%, #0b0510 100%);
-      color: #fff;
-      padding: 20px 16px 40px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      overflow-x: hidden;
-      position: relative;
-    }
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            overflow: hidden;
+            text-align: center;
+            color: #fff;
+        }
 
-    .bg-heart {
-      position: fixed;
-      bottom: -35px;
-      opacity: 0.7;
-      animation: floatUp linear forwards;
-      pointer-events: none;
-      z-index: 1;
-    }
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 450px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
 
-    @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0.75; }
-      100% { transform: translateY(-115vh) rotate(22deg) scale(1.25); opacity: 0; }
-    }
+        h1 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
 
-    .wrap {
-      width: 100%;
-      max-width: 440px;
-      position: relative;
-      z-index: 5;
-    }
+        p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
 
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 10px;
-    }
+        .gift-box {
+            font-size: 80px;
+            cursor: pointer;
+            display: inline-block;
+            animation: bounce 1.5s infinite;
+            transition: transform 0.3s;
+            user-select: none;
+        }
 
-    .badge {
-      background: rgba(255, 117, 143, 0.16);
-      border: 1px solid rgba(255, 143, 163, 0.35);
-      color: #ffccd5;
-      padding: 6px 12px;
-      border-radius: 50px;
-      font-size: 12px;
-      font-weight: 600;
-    }
+        .gift-box:hover {
+            transform: scale(1.1);
+        }
 
-    .music-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 143, 163, 0.4);
-      color: #ffccd5;
-      padding: 6px 13px;
-      border-radius: 50px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
 
-    .hero {
-      background: rgba(28, 13, 34, 0.92);
-      border: 1px solid rgba(255, 117, 143, 0.4);
-      border-radius: 22px;
-      padding: 20px 18px;
-      text-align: center;
-      box-shadow: 0 14px 36px rgba(255, 77, 109, 0.25);
-      margin-bottom: 16px;
-    }
+        .surprise-content {
+            display: none;
+            animation: fadeIn 0.8s ease forwards;
+        }
 
-    .hero h1 {
-      font-size: 22px;
-      color: #ffccd5;
-      margin-bottom: 6px;
-    }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
 
-    .hero p {
-      font-size: 13.5px;
-      color: #e2e8f0;
-      line-height: 1.5;
-    }
+        .surprise-card {
+            background: #fff;
+            color: #333;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
 
-    .section-title {
-      font-size: 13px;
-      color: #ff8fa3;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin: 14px 2px 10px;
-    }
+        .surprise-card h2 {
+            color: #ff4b72;
+            margin-bottom: 10px;
+        }
 
-    /* Envelopes Grid */
-    .env-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+        .btn-reset {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            background: #ff4b72;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
 
-    .env-card {
-      background: rgba(28, 13, 34, 0.92);
-      border: 1px solid rgba(255, 143, 163, 0.32);
-      border-radius: 18px;
-      padding: 16px 12px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
-    }
+        .btn-reset:hover {
+            background: #e03a5e;
+        }
 
-    .env-card:active {
-      transform: scale(0.96);
-    }
+        /* Confetti particles */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f2d74e;
+            animation: fall linear forwards;
+        }
 
-    .env-card.opened {
-      border-color: #ffd166;
-      background: rgba(52, 20, 56, 0.95);
-    }
-
-    .env-icon {
-      font-size: 32px;
-      margin-bottom: 8px;
-    }
-
-    .env-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: #ffe5ec;
-      line-height: 1.35;
-    }
-
-    .env-status {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 10.5px;
-      padding: 2px 9px;
-      border-radius: 20px;
-      background: rgba(255, 77, 109, 0.2);
-      color: #ffccd5;
-    }
-
-    .env-card.opened .env-status {
-      background: rgba(255, 209, 102, 0.2);
-      color: #ffd166;
-    }
-
-    /* Note Viewer Card */
-    .note-box {
-      display: none;
-      background: rgba(26, 12, 32, 0.97);
-      border: 1.5px solid #ff758f;
-      border-radius: 20px;
-      padding: 20px 16px;
-      margin-top: 16px;
-      text-align: center;
-      box-shadow: 0 14px 36px rgba(255, 77, 109, 0.32);
-      animation: popIn 0.35s ease forwards;
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0.85); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .note-tag {
-      display: inline-block;
-      background: #ff4d6d;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 11px;
-      border-radius: 20px;
-      margin-bottom: 10px;
-    }
-
-    .note-text {
-      font-size: 15px;
-      color: #ffe5ec;
-      line-height: 1.75;
-      white-space: pre-line;
-      margin-bottom: 16px;
-    }
-
-    /* Compliment / Smile Generator */
-    .smile-box {
-      background: rgba(28, 13, 34, 0.92);
-      border: 1px solid rgba(255, 209, 102, 0.35);
-      border-radius: 20px;
-      padding: 18px 16px;
-      margin-top: 18px;
-      text-align: center;
-    }
-
-    .smile-quote {
-      font-size: 14.5px;
-      color: #fff3b0;
-      min-height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.55;
-      margin: 10px 0 14px;
-      padding: 0 6px;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 9px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 50px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .btn-pink {
-      background: linear-gradient(135deg, #ff4d6d, #c9184a);
-      color: #fff;
-    }
-
-    .btn-gold {
-      background: #ffd166;
-      color: #1e1b18;
-    }
-
-    .btn-wa {
-      background: #22c55e;
-      color: #fff;
-    }
-
-    .btn-copy {
-      background: #2563eb;
-      color: #fff;
-    }
-
-    .footer-sign {
-      text-align: center;
-      margin-top: 22px;
-      font-size: 12px;
-      color: #94a3b8;
-    }
-  </style>
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <div class="wrap">
-    <div class="top-bar">
-      <span class="badge" id="topBadge">Special For Rashmi ❤️</span>
-      <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+    <div class="container">
+        <!-- Pehla screen: Gift Box -->
+        <div id="introScreen">
+            <h1>Aapke Liye Ek Surprise Hai! 🤫</h1>
+            <p>Neeche diye gaye gift box par click karein...</p>
+            <div class="gift-box" onclick="openSurprise()">🎁</div>
+        </div>
+
+        <!-- Doosra screen: Surprise Reveal -->
+        <div id="surpriseScreen" class="surprise-content">
+            <h1>🎉 SURPRISE! 🎉</h1>
+            <div class="surprise-card">
+                <h2>Aap Bahut Special Hain! ✨</h2>
+                <p style="color: #555; margin-bottom: 0;">
+                    Yeh chhota sa message sirf aapke chehre par muskaan laane ke liye hai. 
+                    Hamesha khush rahiye aur aise hi chamakte rahiye! ❤️
+                </p>
+            </div>
+            <button class="btn-reset" onclick="resetSurprise()">Wapas Pack Karein 🔄</button>
+        </div>
     </div>
 
-    <div class="hero">
-      <h1 id="heroTitle">Secret Love Envelopes 💌</h1>
-      <p id="heroSub">Rashmi, har mood ke liye ek chhota sa lifafa hai. Jab jiska mann kare, tab khol kar padhna!</p>
-    </div>
+    <script>
+        function openSurprise() {
+            document.getElementById('introScreen').style.display = 'none';
+            document.getElementById('surpriseScreen').style.display = 'block';
+            createConfetti();
+        }
 
-    <div class="section-title">Open When... (4 Lifafe)</div>
-    <div class="env-grid">
-      <div class="env-card" id="env-miss" onclick="openEnvelope('miss')">
-        <div class="env-icon">🥺</div>
-        <div class="env-label">Jab Tum Mujhe Miss Karo</div>
-        <span class="env-status" id="st-miss">Tap to Open</span>
-      </div>
+        function resetSurprise() {
+            document.getElementById('surpriseScreen').style.display = 'none';
+            document.getElementById('introScreen').style.display = 'block';
+        }
 
-      <div class="env-card" id="env-angry" onclick="openEnvelope('angry')">
-        <div class="env-icon">😤</div>
-        <div class="env-label">Jab Tum Thoda Naraz Ho</div>
-        <span class="env-status" id="st-angry">Tap to Open</span>
-      </div>
+        function createConfetti() {
+            const colors = ['#ffeb3b', '#ff5722', '#4caf50', '#03a9f4', '#e91e63', '#ffffff'];
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = -10 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.opacity = Math.random();
+                document.body.appendChild(confetti);
 
-      <div class="env-card" id="env-laugh" onclick="openEnvelope('laugh')">
-        <div class="env-icon">😂</div>
-        <div class="env-label">Jab Tumhe Hasna Ho</div>
-        <span class="env-status" id="st-laugh">Tap to Open</span>
-      </div>
-
-      <div class="env-card" id="env-special" onclick="openEnvelope('special')">
-        <div class="env-icon">✨</div>
-        <div class="env-label">Jab Tum Special Feel Karna Chaaho</div>
-        <span class="env-status" id="st-special">Tap to Open</span>
-      </div>
-    </div>
-
-    <!-- Opened Envelope Message -->
-    <div class="note-box" id="noteBox">
-      <span class="note-tag" id="noteTag">SECRET NOTE</span>
-      <div class="note-text" id="noteText"></div>
-      <div class="btn-row">
-        <a class="btn btn-wa" id="noteWaBtn" href="#" target="_blank">Send to Guddu 💌</a>
-        <button class="btn btn-copy" onclick="copyCurrentNote()">Copy</button>
-      </div>
-    </div>
-
-    <!-- Smile / Compliment Generator -->
-    <div class="smile-box">
-      <span class="note-tag" style="background:#ffd166; color:#1e1b18;">DAILY SMILE BOX</span>
-      <div class="smile-quote" id="smileQuote">Neeche "Nayi Smile" dabao aur ek pyaari si line pao! ✨</div>
-      <div class="btn-row">
-        <button class="btn btn-gold" onclick="nextSmile()">Nayi Smile ✨</button>
-        <a class="btn btn-wa" id="smileWaBtn" href="#" target="_blank">Share on WhatsApp</a>
-      </div>
-    </div>
-
-    <div class="footer-sign">Crafted with ❤️ by Guddu for Rashmi</div>
-  </div>
-
-  <script>
-    const DEFAULT_NAME = "Rashmi";
-    const SENDER_NAME = "Guddu";
-    const YOUR_WHATSAPP = "918383864128";
-
-    const params = new URLSearchParams(window.location.search);
-    const targetName = (params.get("to") || DEFAULT_NAME).trim();
-
-    document.getElementById("topBadge").innerText = `Special For ${targetName} ❤️`;
-    document.getElementById("heroSub").innerText =
-      `${targetName}, har mood ke liye ek chhota sa lifafa hai. Jab jiska mann kare, tab khol kar padhna!`;
-
-    const envelopes = {
-      miss: {
-        tag: "JAB TUM MISS KARO 🥺",
-        msg:
-          `Doori bas naam ki hai ${targetName},\n` +
-          `dil ke sabse kareeb toh tum hi ho.\n\n` +
-          `Aankhein band karke ek gehri saans lo—\n` +
-          `main wahin hoon, tumhare saath! ❤️`
-      },
-      angry: {
-        tag: "JAB TUM NARAZ HO 😤",
-        msg:
-          `Maaf kar do na ${targetName} ji,\n` +
-          `tumhara gussa bhi pyaara lagta hai,\n` +
-          `par tumhari muskurahat sabse zyada.\n\n` +
-          `Ab ek chhoti si smile toh banti hai! 🥰`
-      },
-      laugh: {
-        tag: "JAB TUMHE HASNA HO 😂",
-        msg:
-          `Breaking News: ${targetName} aaj bahut\n` +
-          `zyada cute lag rahi hain,\n` +
-          `aur ${SENDER_NAME} ka dil phir se\n` +
-          `overtime kaam kar raha hai! 😜💖`
-      },
-      special: {
-        tag: "SIRF TUMHARE LIYE ✨",
-        msg:
-          `Duniya mein bohot kuch khubsurat hai,\n` +
-          `par unmein se mera sabse pasandida\n` +
-          `hissa tum ho, ${targetName}.\n\n` +
-          `Tum hamesha aise hi chamakti raho! 🌟❤️`
-      }
-    };
-
-    const smiles = [
-      "Tumhari hasi meri sabse favorite tune hai! 🎶❤️",
-      "Aaj ka din bhi tumhare naam—bas khush rehna! 🌸",
-      "Ek simple si baat: tum mere liye bohot khaas ho. ✨",
-      "Jab tum khush hoti ho, sab kuch apne aap achha lagta hai! 🥰",
-      "Chhoti-chhoti baaton par tumhari muskurahat sabse best hai. 💕"
-    ];
-
-    let activeMessage = "";
-    let smileIdx = 0;
-
-    function openEnvelope(key) {
-      const item = envelopes[key];
-      if (!item) return;
-
-      document.querySelectorAll(".env-card").forEach((c) => c.classList.remove("opened"));
-      const card = document.getElementById("env-" + key);
-      card.classList.add("opened");
-      document.getElementById("st-" + key).innerText = "Opened ✓";
-
-      activeMessage = item.msg;
-      document.getElementById("noteTag").innerText = item.tag;
-      document.getElementById("noteText").innerText = item.msg;
-      document.getElementById("noteWaBtn").href =
-        `https://wa.me/${YOUR_WHATSAPP}?text=${encodeURIComponent(item.msg)}`;
-
-      const box = document.getElementById("noteBox");
-      box.style.display = "block";
-      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
-      burstHearts(10);
-    }
-
-    function copyCurrentNote() {
-      if (!activeMessage) return;
-      navigator.clipboard.writeText(activeMessage).then(() => {
-        alert("Note copy ho gaya!");
-      }).catch(() => {
-        alert("Copy nahi ho paaya.");
-      });
-    }
-
-    function nextSmile() {
-      const line = smiles[smileIdx % smiles.length];
-      smileIdx++;
-      document.getElementById("smileQuote").innerText = line;
-      document.getElementById("smileWaBtn").href =
-        `https://wa.me/${YOUR_WHATSAPP}?text=${encodeURIComponent(line)}`;
-      burstHearts(6);
-    }
-
-    // Soft Piano Melody
-    let audioCtx = null;
-    let musicOn = false;
-    let timer = null;
-
-    function playTone(freq, dur) {
-      if (!audioCtx || !musicOn) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
-    }
-
-    function toggleMusic() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === "suspended") audioCtx.resume();
-
-      musicOn = !musicOn;
-      document.getElementById("musicBtn").innerText = musicOn ? "🔊 Music On" : "🎵 Play Music";
-
-      clearInterval(timer);
-      if (musicOn) {
-        const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
-        let i = 0;
-        timer = setInterval(() => {
-          if (musicOn) {
-            playTone(notes[i % notes.length], 0.85);
-            i++;
-          }
-        }, 680);
-      }
-    }
-
-    function spawnHeart() {
-      const el = document.createElement("div");
-      el.className = "bg-heart";
-      el.innerText = ["❤️", "💖", "🥰", "💕", "✨"][Math.floor(Math.random() * 5)];
-      el.style.left = Math.random() * 94 + "vw";
-      el.style.fontSize = (18 + Math.random() * 16) + "px";
-      el.style.animationDuration = (3.4 + Math.random() * 2.6) + "s";
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 6200);
-    }
-
-    function burstHearts(n) {
-      for (let i = 0; i < n; i++) {
-        setTimeout(spawnHeart, i * 80);
-      }
-    }
-
-    setInterval(spawnHeart, 1100);
-  </script>
+                setTimeout(() => {
+                    confetti.remove();
+                }, 4000);
+            }
+        }
+    </script>
 
 </body>
 </html>
